@@ -1,7 +1,7 @@
-public class dog {
+public class Dog {
     String name;
     int age;
-    public dog(String name, int age) {
+    public Dog(String name, int age) {
         if(age < 0) {
             throw new IllegalArgumentException("Age cannot be negative.");
         }
@@ -13,10 +13,10 @@ public class dog {
     }
 
     public static void main(String[] args) {
-        dog myDog = new dog("Kiwi", 3);
+        Dog myDog = new Dog("Kiwi", 3);
         myDog.introduce();
 
-        dog anotherDog = new dog("Buddy", 5);
+        Dog anotherDog = new Dog("Buddy", 5);
         anotherDog.introduce();
     }
 
