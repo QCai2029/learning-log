@@ -4,6 +4,7 @@ public class PasswordCheck {
         return password != null && password.length() >= 8;
     }
     public static void main(String[] args) {
+        
         java.util.Scanner Scanner = new java.util.Scanner(System.in);
         String password = Scanner.nextLine();
         if (islongEnough(password)) {
@@ -11,6 +12,8 @@ public class PasswordCheck {
         } else {
             System.out.println("false");
         }
+    
         Scanner.close();
+    
     }
 }
