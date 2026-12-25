@@ -1,9 +1,17 @@
 public class Dog {
     private String name;
     private int age;
+
     public Dog(String name, int age) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be null or empty.");
+        }
+        if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative.");
+        }
+
         this.name = name;
-        setAge(age);
+        this.age = age;
     }
 
     public String getName() {
@@ -15,12 +23,32 @@ public class Dog {
     }
 
     public void setAge(int age) {
-        if (age >= 0) {
-            this.age = age;
-        } else {
-            System.out.println("Age cannot be negative.");
+        if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative.");
+        }
+        this.age = age;
+    }
+
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be null or empty.");
+        }
+        this.name = name;
+    }
+
+    public int yearsUntilSenior() {
+        int seniorAge = 7;
+        if (age >= seniorAge) {
+            System.out.println(name + " is already a senior dog.");
+            return 0;
+        } else if (age < 0) {
+            throw new IllegalArgumentException("Age cannot be negative.");
+        }
+        else {
+            return seniorAge - age;
         }
     }
+
     public void introduce() {
         System.out.println("Hi, I'm " + name + " and I am " + age + " years old.");
     }
@@ -28,13 +56,20 @@ public class Dog {
     public static void main(String[] args) {
         Dog myDog = new Dog("Kiwi", 3);
         myDog.introduce();
-        myDog.setAge(-1);
+        try {
+            myDog.setAge(-1);
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage());
+        }
         myDog.introduce();
         myDog.setAge(4);
         myDog.introduce();
 
         Dog anotherDog = new Dog("Buddy", 5);
         anotherDog.introduce();
+        
+        Dog seniorDog = new Dog("Max", -8);
+        System.out.println(seniorDog.yearsUntilSenior() + " years until senior.");
     }
 
 }
