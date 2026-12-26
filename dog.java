@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 public class Dog {
     private String name;
     private int age;
@@ -68,8 +69,22 @@ public class Dog {
         Dog anotherDog = new Dog("Buddy", 5);
         anotherDog.introduce();
         
-        Dog seniorDog = new Dog("Max", -8);
+        Dog seniorDog = new Dog("Max", 8);
         System.out.println(seniorDog.yearsUntilSenior() + " years until senior.");
+    
+        ArrayList<Dog> dogList = new ArrayList<>();
+        dogList.add(myDog);
+        dogList.add(anotherDog);
+        dogList.add(seniorDog);
+
+        for (Dog dog : dogList) {
+            if(dog==null) {
+                System.out.println("empty dog entry.");
+                continue;
+            }
+            dog.introduce();
+            System.out.println(dog.getName() + " has " + dog.yearsUntilSenior() + " years until senior.");
+        }
     }
 
 }
