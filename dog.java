@@ -54,6 +54,11 @@ public class Dog {
         System.out.println("Hi, I'm " + name + " and I am " + age + " years old.");
     }
 
+    @Override
+    public String toString() {
+        return "Dog{name='" + name + "', age=" + age + "}";
+    }
+
     public static void main(String[] args) {
         Dog myDog = new Dog("Kiwi", 3);
         myDog.introduce();
@@ -85,6 +90,10 @@ public class Dog {
             dog.introduce();
             System.out.println(dog.getName() + " has " + dog.yearsUntilSenior() + " years until senior.");
         }
+
+        System.out.println(myDog.toString());
+        System.out.println(anotherDog.toString());
+        System.out.println(seniorDog.toString());
     }
 
 }
