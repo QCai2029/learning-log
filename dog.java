@@ -91,9 +91,8 @@ public class Dog {
             System.out.println(dog.getName() + " has " + dog.yearsUntilSenior() + " years until senior.");
         }
 
-        System.out.println(myDog.toString());
-        System.out.println(anotherDog.toString());
-        System.out.println(seniorDog.toString());
+        System.out.println("All dogs: " + dogList);
+       
     }
 
 }
