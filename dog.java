@@ -92,6 +92,24 @@ public class Dog {
         }
 
         System.out.println("All dogs: " + dogList);
+
+        Dog oldest = null;
+        int seniorCount = 0;    
+        for (Dog dog : dogList) {
+             if (dog == null)
+                continue;
+            if (dog.getAge() >= 7) {
+                seniorCount++;
+            }
+            if (oldest == null || dog.getAge() > oldest.getAge()) {
+                oldest = dog;
+            }
+        }
+        System.out.println("Number of senior dogs: " + seniorCount);
+        if (oldest != null) {
+            System.out.println("Oldest dog: " + oldest.getName() + " (" + oldest.getAge() + ")");
+        }
+
        
     }
 
