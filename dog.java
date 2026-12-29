@@ -59,6 +59,14 @@ public class Dog {
         return "Dog{name='" + name + "', age=" + age + "}";
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (other == null || getClass() != other.getClass()) return false;
+        Dog dog = (Dog) other;
+        return age == dog.age && name.equals(dog.name);
+    }
+
     public static void main(String[] args) {
         Dog myDog = new Dog("Kiwi", 3);
         myDog.introduce();
@@ -109,6 +117,12 @@ public class Dog {
         if (oldest != null) {
             System.out.println("Oldest dog: " + oldest.getName() + " (" + oldest.getAge() + ")");
         }
+
+        Dog dog1 = new Dog("Charlie", 4);
+        Dog dog2 = new Dog("Charlie", 4);   
+        Dog dog3 = new Dog("Bella", 2);
+        System.out.println("dog1 equals dog2: " + dog1.equals(dog2));
+        System.out.println("dog1 equals dog3: " + dog1.equals(dog3));
 
        
     }
