@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 public class Dog {
     private String name;
     private int age;
@@ -124,7 +125,25 @@ public class Dog {
         System.out.println("dog1 equals dog2: " + dog1.equals(dog2));
         System.out.println("dog1 equals dog3: " + dog1.equals(dog3));
 
-       
-    }
+        HashMap<String, Integer> ages = new HashMap<>();
+        for (Dog dog : dogList) {
+            if (dog == null) {
+                continue;
+            }
+            ages.put(dog.getName(), dog.getAge());
+        }
+        System.out.println("Kiwi's age: " + ages.get("Kiwi"));
+        System.out.println("Dinnerroll's age: " + ages.get("Dinnerroll")); // This will print null since Dinnerroll is not in the map
 
+     for(Dog dog : dogList) {
+            if (ages.containsKey(dog.getName())) {
+                System.out.println(dog.getName() + " is " + dog.getAge() + " years old.");
+            }else {
+                System.out.println(dog.getName() + " is not in the age map.");
+            }
+            
+        }
+     
+
+    }
 }
