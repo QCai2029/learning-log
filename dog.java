@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Objects;
 public class Dog {
     private String name;
     private int age;
@@ -66,6 +68,11 @@ public class Dog {
         if (other == null || getClass() != other.getClass()) return false;
         Dog dog = (Dog) other;
         return age == dog.age && name.equals(dog.name);
+    }
+
+    @Override
+    public int hashCode() {
+     return Objects.hash(name, age);
     }
 
     public static void main(String[] args) {
@@ -143,6 +150,15 @@ public class Dog {
             }
             
         }
+
+        HashSet<Dog> dogSet = new HashSet<>();
+        dogSet.add(new Dog("Kiwi", 4));
+        dogSet.add(new Dog("Buddy", 5));
+        dogSet.add(new Dog("Kiwi", 4));  
+        System.out.println(dogSet.size()); // Should print 3
+
+        System.out.println(dogSet.contains(new Dog("Kiwi", 4))); // Should print true
+        System.out.println(dogSet.contains(new Dog("Kiwi", 5)));
      
 
     }
