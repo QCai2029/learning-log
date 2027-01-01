@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
+import java.util.Map;
 public class Dog {
     private String name;
     private int age;
@@ -159,6 +160,10 @@ public class Dog {
 
         System.out.println(dogSet.contains(new Dog("Kiwi", 4))); // Should print true
         System.out.println(dogSet.contains(new Dog("Kiwi", 5)));
+
+        for (Map.Entry<String, Integer> entry : ages.entrySet()) {
+            System.out.println(entry.getKey() + " is " + entry.getValue() + " years old.");
+        }
      
 
     }
