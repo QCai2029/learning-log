@@ -76,6 +76,13 @@ public class Dog {
      return Objects.hash(name, age);
     }
 
+    static void printAges(HashMap<String, Integer> ages) {
+        for (Map.Entry<String, Integer> entry : ages.entrySet()) {
+            System.out.println(entry.getKey() + " is " + entry.getValue() + " years old.");
+        }
+    
+    }
+
     public static void main(String[] args) {
         Dog myDog = new Dog("Kiwi", 3);
         myDog.introduce();
@@ -161,9 +168,11 @@ public class Dog {
         System.out.println(dogSet.contains(new Dog("Kiwi", 4))); // Should print true
         System.out.println(dogSet.contains(new Dog("Kiwi", 5)));
 
-        for (Map.Entry<String, Integer> entry : ages.entrySet()) {
+       /* for (Map.Entry<String, Integer> entry : ages.entrySet()) {
             System.out.println(entry.getKey() + " is " + entry.getValue() + " years old.");
         }
+        */
+       printAges(ages);
      
 
     }
